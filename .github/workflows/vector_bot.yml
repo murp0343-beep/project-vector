@@ -1,0 +1,29 @@
+name: Project Vector - ETF Momentum Bot
+
+on:
+  schedule:
+    # Runs every Monday at 9:00 AM CST (15:00 UTC), 30 minutes after NYSE open
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+
+jobs:
+  run-vector:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Vector ETF Bot
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python vector_bot.py
