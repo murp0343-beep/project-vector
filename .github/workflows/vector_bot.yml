@@ -1,4 +1,26 @@
-- name: Run Vector ETF Bot
+name: Project Vector - Dual-Momentum ETF Bot
+
+on:
+  schedule:
+    - cron: '45 14 * * 1'
+  workflow_dispatch:
+
+jobs:
+  run-vector:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Vector ETF Bot
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
