@@ -16,7 +16,7 @@ from alpaca.trading.requests import GetOrdersRequest, MarketOrderRequest
 # ==============================================================================
 # CONFIGURATION
 # ==============================================================================
-VECTOR_SHEET_ID = "PASTE_YOUR_VECTOR_SHEET_ID_HERE"
+VECTOR_SHEET_ID = "19yPJ-R9mnCemwZFUh7VGS-LnP-tA-DOavkC93gBWRlk"
 
 RISK_ETFS = ["SPY", "VXUS", "QQQ"]
 DEFENSIVE_ETF = "SGOV"
